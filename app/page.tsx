@@ -1,69 +1,351 @@
-import Image from "next/image";
+
+import Link from "next/link";
+
+const whatsappBase = "https://wa.me/917331100117";
+
+const services = [
+  {
+    number: "01",
+    title: "Elevator Installation",
+    description:
+      "Professional elevator installation solutions for residential and commercial buildings.",
+  },
+  {
+    number: "02",
+    title: "Elevator Modernization",
+    description:
+      "Upgrade existing elevators with modern features, improved performance and comfort.",
+  },
+  {
+    number: "03",
+    title: "Repair & Maintenance",
+    description:
+      "Reliable elevator repair and maintenance to keep your lift running smoothly.",
+  },
+  {
+    number: "04",
+    title: "Preventive Maintenance",
+    description:
+      "Regular inspection and maintenance to support elevator safety and reliability.",
+  },
+];
+
+const products = [
+  {
+    number: "01",
+    category: "RESIDENTIAL ELEVATOR",
+    name: "JETTA",
+    description:
+      "A stylish home elevator designed to provide smooth, safe and comfortable movement between floors.",
+    image:
+      "https://brioelevators.com/location-img/new-images/panel-4.jpg",
+    alt: "Modern stainless steel residential elevator cabin",
+  },
+  {
+    number: "02",
+    category: "ELEVATOR SOLUTION",
+    name: "COMFORT",
+    description:
+      "A warm and comfortable elevator cabin with elegant wood finishes and reliable performance.",
+    image:
+      "https://thangmaytlo.com/data/uploads/thang-may-gia-dinh-tai-trong-350.jpg",
+    alt: "Wood finish residential elevator cabin",
+  },
+  {
+    number: "03",
+    category: "HOME ELEVATOR",
+    name: "HOME RIDE",
+    description:
+      "A convenient elevator solution for modern homes, designed for everyday comfort and accessibility.",
+    image:
+      "https://www.ameriglide-lexington-ky.com/resources/product/1575/productImage/2581.jpg",
+    alt: "Residential home elevator interior",
+  },
+  {
+    number: "04",
+    category: "MACHINE ROOM LESS",
+    name: "VEGAM (MRL)",
+    description:
+      "A space-efficient elevator cabin designed for buildings looking for modern functionality.",
+    image:
+      "https://5.imimg.com/data5/SELLER/Default/2023/8/334870256/TV/PQ/OV/1049308/residential-building-elevator-1000x1000.jpg",
+    alt: "Modern machine room less elevator cabin",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      {/* HERO SECTION */}
+      <section className="hero">
+        <div className="container hero-content">
+          <div className="hero-tag">
+            <span className="hero-dot"></span>
+            LOHITH ELEVATORS · HYDERABAD
+          </div>
+
+          <h1>
+            Moving You
+            <br />
+            <span>Towards Better.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p>
+            Smarter elevator solutions for modern spaces. Discover
+            professional installation, modernization, repair and
+            maintenance services with Lohith Elevators.
           </p>
+
+          <div className="hero-actions">
+            <Link href="/services" className="btn">
+              Explore Our Services <span>→</span>
+            </Link>
+
+            <a
+              href={`${whatsappBase}?text=${encodeURIComponent(
+                "Hello Lohith Elevators, I would like to know more about your elevator services."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-call"
+            >
+              WhatsApp Our Team
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section className="about-section">
+        <div className="container about-grid">
+          <div className="about-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1758498374967-9f2be23d0efa?auto=format&fit=crop&fm=jpg&q=85&w=1200"
+              alt="Modern elevator lobby"
+              className="about-image"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <div className="about-image-label">
+              <span>LOHITH</span>
+              <small>ELEVATORS</small>
+            </div>
+          </div>
+
+          <div className="about-content">
+            <span className="about-tag">
+              ABOUT LOHITH ELEVATORS
+            </span>
+
+            <h2>
+              Elevating Standards.
+              <br />
+              <span>Building Trust.</span>
+            </h2>
+
+            <p>
+              At Lohith Elevators, we believe every journey deserves
+              comfort, safety and reliability. We deliver thoughtful
+              elevator solutions designed to make everyday movement
+              smoother and better.
+            </p>
+
+            <p>
+              From installation to modernization and maintenance,
+              our focus remains on quality workmanship and dependable
+              service.
+            </p>
+
+            <Link href="/about" className="about-link">
+              Discover Our Story <span>↗</span>
+            </Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* SERVICES SECTION */}
+      <section className="premium-services">
+        <div className="container">
+          <div className="premium-services-heading">
+            <div>
+              <span className="premium-eyebrow">WHAT WE DO</span>
+              <h2>
+                Complete Elevator
+                <br />
+                <span>Solutions.</span>
+              </h2>
+            </div>
+
+            <p>
+              From installation to ongoing maintenance, we deliver
+              dependable elevator solutions built around safety,
+              performance and comfort.
+            </p>
+          </div>
+
+          <div className="premium-services-grid">
+            {services.map((service, index) => (
+              <div
+                className="premium-service-card"
+                key={service.number}
+              >
+                <div className="premium-card-top">
+                  <span>{service.number}</span>
+                  <span className="premium-service-arrow">↗</span>
+                </div>
+
+                <div className="premium-service-icon">
+                  {["↟", "⌁", "⚙", "✓"][index]}
+                </div>
+
+                <h3>{service.title}</h3>
+
+                <p>{service.description}</p>
+
+                <Link
+                  href="/services"
+                  className="premium-service-link"
+                >
+                  Explore Service <span>→</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <div className="premium-services-bottom">
+            <span>
+              ENGINEERED FOR SAFETY. BUILT FOR RELIABILITY.
+            </span>
+            <Link href="/services">VIEW ALL SERVICES ↗</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS SECTION */}
+      <section className="products-section">
+        <div className="container">
+          <div className="products-heading">
+            <span>OUR ELEVATOR RANGE</span>
+            <h2>Our Products</h2>
+            <p>
+              Thoughtfully designed elevator solutions for modern
+              homes, offices and commercial spaces.
+            </p>
+          </div>
+
+          <div className="products-list">
+            {products.map((product, index) => (
+              <div
+                className={`product-card ${
+                  index % 2 !== 0 ? "reverse" : ""
+                }`}
+                key={product.number}
+              >
+                <div className="product-info">
+                  <span className="product-number">
+                    {product.number} / {product.category}
+                  </span>
+
+                  <h3>{product.name}</h3>
+
+                  <p>{product.description}</p>
+
+                  <a
+                    href={`${whatsappBase}?text=${encodeURIComponent(
+                      `Hello Lohith Elevators, I am interested in the ${product.name} elevator. Please share more details.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="product-link"
+                  >
+                    Enquire Now <span>↗</span>
+                  </a>
+                </div>
+
+                <div className="product-image">
+                  <img src={product.image} alt={product.alt} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="why-section">
+        <div className="container why-content">
+          <span>WHY LOHITH ELEVATORS</span>
+
+          <h2>
+            Moving People.
+            <br />
+            Building Confidence.
+          </h2>
+
+          <p>
+            We focus on dependable elevator solutions, professional
+            workmanship and service that puts customer needs first.
+          </p>
+
+          <Link href="/about" className="btn">
+            Know More About Us <span>→</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* TRUST + CONTACT SECTION */}
+      <section className="trust-contact-section">
+        <div className="container trust-contact-content">
+          <span className="trust-eyebrow">
+            CUSTOMER FIRST · LET'S CONNECT
+          </span>
+
+          <h2>
+            Your Trust Is Our Biggest Achievement.
+            <br />
+            <span>Ready to Elevate Your Space?</span>
+          </h2>
+
+          <p>
+            We believe great service starts with understanding your
+            needs and delivering reliable elevator solutions. Talk
+            to our team about installation, modernization or
+            maintenance.
+          </p>
+
+          <div className="trust-contact-actions">
+            <a
+              href="https://g.page/r/CfoMzlYCsjRfEBM/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="trust-review-btn"
+            >
+              Read Our Google Reviews ↗
+            </a>
+
+            <a
+              href={`${whatsappBase}?text=${encodeURIComponent(
+                "Hello Lohith Elevators, I would like to get a quote for an elevator. Please contact me."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="trust-quote-btn"
+            >
+              Get a Quote ↗
+            </a>
+
+            <a
+              href={`${whatsappBase}?text=${encodeURIComponent(
+                "Hello Lohith Elevators, I would like to speak with your team."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="trust-phone-btn"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
